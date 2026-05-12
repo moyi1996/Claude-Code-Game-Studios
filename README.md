@@ -36,6 +36,7 @@ The result: you still make every decision, but now you have a team that asks the
 - [Studio Hierarchy](#studio-hierarchy)
 - [Slash Commands](#slash-commands)
 - [Getting Started](#getting-started)
+- [Using With Codex](#using-with-codex)
 - [Upgrading](#upgrading)
 - [Project Structure](#project-structure)
 - [How It Works](#how-it-works)
@@ -163,6 +164,16 @@ All hooks fail gracefully if optional tools are missing — nothing breaks, you 
    - `/setup-engine godot 4.6` — configure your engine if you already know
    - `/project-stage-detect` — analyze an existing project
 
+## Using With Codex
+
+This fork includes a Codex entrypoint in [AGENTS.md](AGENTS.md). Codex does not
+auto-register Claude Code agents or slash commands, but it can read the existing
+`.claude/agents`, `.claude/skills`, `.claude/rules`, and templates as project
+guidance.
+
+See [docs/CODEX-USAGE.md](docs/CODEX-USAGE.md) for the mapping between Claude
+Code concepts and Codex workflows.
+
 ## Upgrading
 
 Already using an older version of this template? See [UPGRADING.md](UPGRADING.md)
@@ -172,6 +183,7 @@ versions, and which files are safe to overwrite vs. which need a manual merge.
 ## Project Structure
 
 ```
+AGENTS.md                           # Codex project instructions
 CLAUDE.md                           # Master configuration
 .claude/
   settings.json                     # Hooks, permissions, safety rules
